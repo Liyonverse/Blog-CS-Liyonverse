@@ -280,17 +280,44 @@
 <p>Now that you understand how these things works, the best way to solidify your learning is to write the algorithm yourself!</p>
 <hr>
 <h1 id="example">Example<a href="#example" class="hanchor" ariaLabel="Anchor">#</a> </h1>
-<p>Input</p>
-<pre tabindex="0"><code>array [ 20 , 34 , 12 , 50 ]
-I need number &#34;12&#34;
-</code></pre><p>Process</p>
+<pre tabindex="0"><code> List = [ 20 , 34 , 49 , 50 , 62 , 75 , 80]
+ index =  0     1    2    3    4    5    6
+   
+</code></pre><p>JARVIS want to find &ldquo;62&rdquo;</p>
+<p>Process</p>
+<p>Low = 0</p>
+<p>High = 6</p>
+<p>Middle = (0+6) / 2 = 3</p>
+<p>Middle value = 50</p>
 <ul>
-<li>Go to fist number</li>
-<li>if the number is &ldquo;12&rdquo;. finish search and say &ldquo;Victory!&rdquo; .else,</li>
-<li>go to next number.</li>
-<li>if the number is &ldquo;12&rdquo;. finish search and say &ldquo;Victory!&rdquo; .</li>
-<li>else do 3rd Line</li>
+<li>
+<p>The target is Larger (62 &gt; 50)</p>
+</li>
+<li>
+<p>Ignore the first half and middle one</p>
+</li>
 </ul>
+<p>Now List = [62 , 75 , 80]:
+Index =  4    5    6</p>
+<p>Low = 4</p>
+<p>High = 6</p>
+<p>Middle = (4 + 6) / 2 = 5</p>
+<p>Middle value = 75</p>
+<ul>
+<li>
+<p>The target is Smaller (62 &lt; 75)</p>
+</li>
+<li>
+<p>Ignore the second half and middle one</p>
+</li>
+</ul>
+<p>Now List = [62]
+index =  4</p>
+<p>Low = 4</p>
+<p>High = 4</p>
+<p>Middle = 4</p>
+<p>Middle value = 62</p>
+<p>Target found !</p>
 <p>Output</p>
 <pre tabindex="0"><code>number &#34;12&#34; and Victory!
 </code></pre><hr>
