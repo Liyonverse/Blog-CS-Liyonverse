@@ -308,20 +308,27 @@
 <p>Now that you understand how these things works, the best way to solidify your learning is to write the algorithm yourself!</p>
 <hr>
 <h1 id="example">Example<a href="#example" class="hanchor" ariaLabel="Anchor">#</a> </h1>
-<p>Input</p>
-<pre tabindex="0"><code>array [ 20 , 34 , 12 , 50 ]
-I need number &#34;12&#34;
-</code></pre><p>Process</p>
-<ul>
-<li>Go to fist number</li>
-<li>if the number is &ldquo;12&rdquo;. finish search and say &ldquo;Victory!&rdquo; .else,</li>
-<li>go to next number.</li>
-<li>if the number is &ldquo;12&rdquo;. finish search and say &ldquo;Victory!&rdquo; .</li>
-<li>else do 3rd Line</li>
-</ul>
-<p>Output</p>
-<pre tabindex="0"><code>number &#34;12&#34; and Victory!
-</code></pre><hr>
+<pre tabindex="0"><code>List = [ 20 , 34 , 46 , 50 , 67 , 78 , 84]
+index =   0   1     2    3    4    5    6
+</code></pre><p>JARWIS wants &ldquo;67&rdquo;</p>
+<p>Process</p>
+<p>Low = 0</p>
+<p>High = 6</p>
+<p>Middle = (0 + 6) // 2 = 3</p>
+<p>Middle value = 50</p>
+<p>The target is larger. (67 &gt; 50)</p>
+<p>Ignore the left half and middle value.</p>
+<pre tabindex="0"><code>New List = [67 , 78 , 84]
+    index = 4     5    6
+</code></pre><p>Low = 4</p>
+<p>High = 6</p>
+<p>Middle = (4 + 6) // 2 = 5</p>
+<p>Middle value = 78</p>
+<p>The target is smaller. (67 &lt; 78)</p>
+<p>Ignore the right half and middle value.</p>
+<pre tabindex="0"><code>New List = [67]
+    index =  0
+</code></pre><p>Target Found !</p>
 <p>#python implementation</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">binary_search</span>(list, target):
 </span></span><span style="display:flex;"><span>    low <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
@@ -330,7 +337,7 @@ I need number &#34;12&#34;
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">while</span> low <span style="color:#f92672">&lt;=</span> high:
 </span></span><span style="display:flex;"><span>        middle <span style="color:#f92672">=</span> (low <span style="color:#f92672">+</span> high) <span style="color:#f92672">//</span> <span style="color:#ae81ff">2</span>
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> list[middle] <span style="color:#f92672">==</span> target:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> list[middle] <span style="color:#f92672">==</span> target:   
 </span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">return</span> middle
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">elif</span> list[middle] <span style="color:#f92672">&lt;</span> target:
@@ -346,7 +353,7 @@ I need number &#34;12&#34;
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span>result <span style="color:#f92672">=</span> binary_search(my_numbers, <span style="color:#ae81ff">46</span>)
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> result <span style="color:#f92672">!=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>:
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> result <span style="color:#f92672">!=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>:                           
 </span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;Found at index:&#34;</span>, result)
 </span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>:
 </span></span><span style="display:flex;"><span>    print(<span style="color:#e6db74">&#34;Not Found&#34;</span>)

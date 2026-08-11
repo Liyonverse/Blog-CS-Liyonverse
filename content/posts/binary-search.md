@@ -123,28 +123,49 @@ Now that you understand how these things works, the best way to solidify your le
 
 # Example
 
-Input
-
 ```
-array [ 20 , 34 , 12 , 50 ]
-I need number "12"
+List = [ 20 , 34 , 46 , 50 , 67 , 78 , 84]
+index =   0   1     2    3    4    5    6
 ```
+JARWIS wants "67"
 
 Process
 
-- Go to fist number
-- if the number is "12". finish search and say "Victory!" .else,
-- go to next number.
-- if the number is "12". finish search and say "Victory!" .
-- else do 3rd Line
+Low = 0
 
-Output
+High = 6
+
+Middle = (0 + 6) // 2 = 3
+
+Middle value = 50
+
+The target is larger. (67 > 50)
+
+Ignore the left half and middle value.
 
 ```
-number "12" and Victory!
+New List = [67 , 78 , 84]
+    index = 4     5    6
+```
+Low = 4
+
+High = 6
+
+Middle = (4 + 6) // 2 = 5
+
+Middle value = 78
+
+The target is smaller. (67 < 78)
+
+Ignore the right half and middle value.
+
+```
+New List = [67]
+    index =  0
 ```
 
----
+Target Found !
+
 #python implementation
 
 ```python
@@ -155,7 +176,7 @@ def binary_search(list, target):
     while low <= high:
         middle = (low + high) // 2
 
-        if list[middle] == target:
+        if list[middle] == target:   
             return middle
 
         elif list[middle] < target:
@@ -171,7 +192,7 @@ my_numbers = [4, 8, 10, 20, 34, 46, 63 , 70]
 
 result = binary_search(my_numbers, 46)
 
-if result != -1:
+if result != -1:                           
     print("Found at index:", result)
 else:
     print("Not Found")
