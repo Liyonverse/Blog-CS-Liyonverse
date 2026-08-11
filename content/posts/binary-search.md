@@ -1,18 +1,19 @@
 ---
-title: "Algorithms"
-date: 2026-07-28
+title: "Binary search"
+date: 2026-08-11
 author: Liyonverse
 tags: [Algorithms, Computer Science]
-cover: "algo.jpg"
----
-
-# Linear search
-
+cover: 
 ---
 
 # What is this algorithm?
 
+
 <!--more-->
+
+# Binary search
+
+---
 
 > **Difficulty:** Intermediate 
 
@@ -20,19 +21,51 @@ cover: "algo.jpg"
 
 
 
-Linear search is one of the simplest algorithms in computer science. It works by looking at each element in a list, one by one, to find a target value.
+Binary Search is significantly faster than Linear Search because it eliminates half of the remaining items with every single comparison.
 
-How it works:
+How It Works...
 
-- It checks the first element in the list.
+Imagine searching for someone's name in a thick, printed phonebook:
 
-- If it finds the target value, it stops and returns that element (or its index position).
+- Open to the middle: Start directly at the center page.
 
-- If it doesn't match, it moves to the next element and checks again.
+- Check for the name: If you find it on that page, you’re done!
 
-- It keeps doing this until it finds the target or reaches the end of the list.
+- Decide the direction: If it isn't there, check whether the name comes before or after that middle page alphabetically.
 
-You can run a linear search from left to right or from right to left—it checks items in a straight line either way
+- Discard half:
+
+ - If it comes before, ignore the entire second half of the phonebook.
+
+ - If it comes after, ignore the entire first half.
+
+- Repeat: Go to the middle of the remaining section and repeat the process until you find the name.
+
+This simple strategy—cutting the search area in half each time—is the core concept behind Binary Search.
+
+---
+
+# A Real-Life Example: Finding Your Locker
+
+Imagine a row of 7 lockers (numbered 1 through 7), each tagged with a name in alphabetical order. You want to find the locker with your name on it.
+
+- Here is how Binary Search steps through it:
+
+- Go to the middle locker (Locker 4):
+
+- Look at the tag. If it has your name, congratulations! Your search is finished.
+
+- Check the alphabetical position
+
+- If your name comes before the tag on Locker 4, you can safely ignore Locker 4 and everything after it (Lockers 4, 5, 6, and 7).
+
+- Move to the new middle locker (Locker 2)
+
+- Check the tag. If it’s yours, you’re done!
+
+- If it isn't, compare alphabetically again to check Locker 1 or Locker 3.
+
+Instead of checking all 7 lockers one by one, Binary Search lets you find the right locker in just a few quick steps.
 
 ---
 
@@ -44,19 +77,27 @@ Imagine you are standing in front of a row of 7 lockers, and each locker has a n
 
 Here is how you would do it:
 
-- Start at the beginning: Go to the very first locker.
+- Go to the middle locker. (locker number: 4)
 
 - Check the name: Look at the tag.
 
 - If it has your name, congratulations! You found it, and your search is finished.
 
-- If it has someone else's name, move to the next locker.
+- If it has someone else's name, check your name before or after the middle locker. (Using English Alphabatic order)
 
-- Repeat: Keep checking the lockers one by one (Locker 2, Locker 3, and so on).
+- If your name will be before the middle locker ignore the second half. (ignore lockers: 4, 5, 6, 7 )
 
-- Finish: You stop as soon as you find your name, or after you check all 7 lockers.
+- Now go to the middle locker. (locker number: 2)
 
-That is exactly how Linear Search works! It checks items one by one in a straight line until it finds what it's looking for.
+- check the name: Look at the tag.
+
+- If it has your name, congratulations! You found it, and your search is finished.
+
+- Else check your name before or after the middle locker.(Using English Alphabatic order)
+
+- You will definetly find it.
+
+That is exactly how Binary Search works! 
 
 ---
 
