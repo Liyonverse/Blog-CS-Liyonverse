@@ -1,6 +1,4 @@
-import pypandoc
-
-markdown = """# Liyonverse CS Blog
+# Liyonverse CS Blog
 
 > **Disclaimer:** This is a personal learning project created to explore static site generation, GitHub Pages, and automated deployment workflows. The main goal is to learn by building and publishing a technical blog, while practising how to document and demonstrate computer science and programming concepts. It is not intended to represent an advanced web development project or a production-grade publishing platform. Please consider its learning purpose when evaluating this repository.
 
@@ -87,12 +85,3 @@ Visit the blog: **[Liyonverse CS Blog](https://liyonverse.github.io/Blog-CS-Liyo
 Unless otherwise stated, the blog's source code and configuration are available under the repository's license. Individual articles and other content may have separate copyright or usage terms.
 """
 
-output_path = "/mnt/data/README_Liyonverse_CS_Blog.md"
-pypandoc.convert_text(
-    markdown,
-    "md",
-    format="md",
-    outputfile=output_path,
-    extra_args=["--standalone"],
-)
-print(f"Created: {output_path}")
